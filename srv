@@ -1,11 +1,13 @@
 #!/bin/bash
 # start_server.sh
+# Uses relative paths for portability
 
-CONFIG_PATH="/home/nnon/ai-engine/qwen.config"
+# Get the absolute path of the directory containing this script
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 echo "==============================================================================="
 echo " RUNNER: llama-server (within ai-engine distrobox)"
-echo " MODEL : Qwen 3.6 27B Instruct (Q4_K_M)"
+echo " MODELS : Qwen 3.6 27B & Qwen 3.5 9B (via models.ini preset)"
 echo " TARGET: Ryzen AI Max+ 392 & Radeon 8060S (Vulkan Acceleration)"
 echo "==============================================================================="
 echo " STATUS: OpenAI-Compatible API starting at http://0.0.0.0:8080"
@@ -19,7 +21,8 @@ echo "      baseURL: http://0.0.0.0:8080/v1"
 echo "      apiKey : sk-local"
 echo "==============================================================================="
 
+# Enter distrobox, cd to script directory, and run server
 distrobox enter -n ai-engine -- bash -c "
-    source $CONFIG_PATH
-    /home/nnon/ai-engine/llama.cpp/build/bin/llama-server \$COMMON_ARGS --host 0.0.0.0 --port 8080
+    cd '$SCRIPT_DIR'
+    ./llama.cpp/build/bin/llama-server --models-preset models.conf --host 0.0.0.0 --port 8080 --models-max 1
 "

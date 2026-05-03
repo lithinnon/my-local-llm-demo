@@ -1,12 +1,14 @@
 #!/bin/bash
-
-# Update and build script for llama.cpp in ai-engine distrobox
+# upd: Update and build script for llama.cpp in ai-engine distrobox
 # Optimized for Ryzen AI Max+ 392 and Radeon 8060S (Vulkan)
+# Uses relative paths for portability
 
 set -e
 
+# Get the absolute path of the directory containing this script
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 CONTAINER_NAME="ai-engine"
-REPO_PATH="/home/nnon/ai-engine/llama.cpp"
+REPO_PATH="${SCRIPT_DIR}/llama.cpp"
 BUILD_DIR="${REPO_PATH}/build"
 
 echo "--- Updating Fedora inside ${CONTAINER_NAME} ---"
@@ -21,7 +23,7 @@ echo "--- Building llama.cpp with Vulkan support ---"
 THREADS=$(nproc)
 
 distrobox enter -n "${CONTAINER_NAME}" -- bash -c "
-    cd ${REPO_PATH} && \
+    cd '${REPO_PATH}' && \
     cmake -B build -DGGML_VULKAN=ON -DGGML_NATIVE=ON && \
     cmake --build build --config Release -j ${THREADS}
 "
