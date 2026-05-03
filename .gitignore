@@ -1,0 +1,13 @@
+# Dependencies
+llama.cpp/
+
+# AI Models
+models/
+*.gguf
+
+# OS metadata
+.DS_Store
+
+# Temporary files
+*.tmp
+*.log
