@@ -1,5 +1,5 @@
 #!/bin/bash
-# upd: Update and build script for llama.cpp in ai-engine distrobox
+# update: Update and build script for llama.cpp in ai-engine distrobox
 # Optimized for Ryzen AI Max+ 392 and Radeon 8060S (Vulkan)
 # Uses relative paths for portability
 
@@ -14,7 +14,12 @@ BUILD_DIR="${REPO_PATH}/build"
 echo "--- Updating Fedora inside ${CONTAINER_NAME} ---"
 distrobox enter -n "${CONTAINER_NAME}" -- sudo dnf update -y
 
-echo "--- Pulling latest llama.cpp ---"
+if [ ! -d "${REPO_PATH}" ]; then
+    echo "--- Cloning llama.cpp ---"
+    git clone https://github.com/ggml-org/llama.cpp.git "${REPO_PATH}"
+fi
+
+echo "--- Updating llama.cpp ---"
 cd "${REPO_PATH}"
 git pull
 
