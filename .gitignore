@@ -11,3 +11,6 @@ models/
 # Temporary files
 *.tmp
 *.log
+
+# Excluded links
+ramalama
